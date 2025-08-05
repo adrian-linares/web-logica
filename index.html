@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de Lógica con Estilo Automotriz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="text-center p-5 text-white">
+        <h1 class="display-4 fw-bold">🚗 Bienvenido al Desafío de Lógica con Estilo Automotriz</h1>
+        <img src="https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid my-4 rounded shadow-lg" alt="Auto deportivo moderno" style="max-width: 600px;">
+        <p class="lead">"Explora 4 desafíos de lógica de programación diseñados para estimular tu mente y mejorar tus habilidades técnicas. ¡Prepárate para pensar como un verdadero desarrollador!"</p>
+    </header>
+
+    <!-- Sección de Cards -->
+    <main class="container py-5">
+        <div class="row g-4">
+            <!-- Card 1: Números Primos -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 animated-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">🧮 Números Primos</h5>
+                        <p class="card-text">Mostrar todos los números primos entre dos valores que el usuario digite.</p>
+                        <button class="btn btn-primary wave-btn" data-bs-toggle="modal" data-bs-target="#primosModal">🔍 Ver solución</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Serie Fibonacci -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 animated-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">🧠 Serie Fibonacci</h5>
+                        <p class="card-text">Mostrar la serie Fibonacci hasta el número que el usuario indique.</p>
+                        <button class="btn btn-warning wave-btn" data-bs-toggle="modal" data-bs-target="#fibonacciModal">🔍 Ver solución</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Cálculo de IMC -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 animated-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">⚙️ Cálculo de IMC</h5>
+                        <p class="card-text">Calcular el Índice de Masa Corporal usando altura (metros) y peso (libras).</p>
+                        <button class="btn btn-success wave-btn" data-bs-toggle="modal" data-bs-target="#imcModal">🔍 Ver solución</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Palabra Palíndroma -->
+            <div class="col-lg-3 col-md-6">
+                <div class="card h-100 animated-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">🔄 Palabra Palíndroma</h5>
+                        <p class="card-text">Verificar si una palabra ingresada es palíndroma.</p>
+                        <button class="btn btn-danger wave-btn" data-bs-toggle="modal" data-bs-target="#palindromoModal">🔍 Ver solución</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="text-center text-white py-3">
+        <p class="mb-0">🤖 Materia: Inteligencia Artificial | Sección 710 | Proyecto generado con prompt personalizado por Juancito Peña Vizcaíno</p>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modal Números Primos -->
+    <div class="modal fade" id="primosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Números Primos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Explicación Paso a Paso</h6>
+                    <p>Para encontrar números primos en un rango, iteramos a través de cada número y verificamos si es divisible solo por 1 y por sí mismo. Una optimización clave es verificar la divisibilidad solo hasta la raíz cuadrada del número.</p>
+                    <h6>Tips de Optimización</h6>
+                    <p>Usar `break` en el bucle interno tan pronto como se encuentra un divisor mejora significativamente el rendimiento al evitar comprobaciones innecesarias.</p>
+                    <pre><code class="language-javascript">
+function encontrarPrimos(desde, hasta) {
+    let primos = [];
+    for (let i = desde; i <= hasta; i++) {
+        if (esPrimo(i)) {
+            primos.push(i);
+        }
+    }
+    return primos;
+}
+
+function esPrimo(num) {
+    if (num <= 1) return false;
+    for (let i = 2; i * i <= num; i++) {
+        if (num % i === 0) return false;
+    }
+    return true;
+}
+                    </code></pre>
+                    <div class="mb-3">
+                        <label for="primoDesde" class="form-label">Desde:</label>
+                        <input type="number" id="primoDesde" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="primoHasta" class="form-label">Hasta:</label>
+                        <input type="number" id="primoHasta" class="form-control">
+                    </div>
+                    <button id="ejecutarPrimo" class="btn btn-primary">Ejecutar</button>
+                    <div id="resultadoPrimo" class="mt-3 p-3 bg-light rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Fibonacci -->
+    <div class="modal fade" id="fibonacciModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Serie Fibonacci</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Explicación Detallada</h6>
+                    <p>La serie Fibonacci se genera comenzando con 0 y 1, y cada número subsiguiente es la suma de los dos anteriores. Se puede implementar de forma iterativa para mayor eficiencia en lugar de recursiva para evitar el desbordamiento de la pila de llamadas.</p>
+                     <pre><code class="language-javascript">
+function serieFibonacci(limite) {
+    let a = 0, b = 1, resultado = [0];
+    while (b <= limite) {
+        resultado.push(b);
+        let temp = a + b;
+        a = b;
+        b = temp;
+    }
+    return resultado;
+}
+                    </code></pre>
+                    <div class="mb-3">
+                        <label for="fibonacciLimite" class="form-label">Mostrar serie hasta:</label>
+                        <input type="number" id="fibonacciLimite" class="form-control">
+                    </div>
+                    <button id="ejecutarFibonacci" class="btn btn-warning">Ejecutar</button>
+                    <div id="resultadoFibonacci" class="mt-3 p-3 bg-light rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal IMC -->
+    <div class="modal fade" id="imcModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Cálculo de IMC</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Fórmula Explicada</h6>
+                    <p>El IMC se calcula con la fórmula: `peso (kg) / (altura (m) * altura (m))`. Primero, convertimos el peso de libras a kilogramos (1 libra = 0.453592 kg). Luego, se clasifica el resultado.</p>
+                     <pre><code class="language-javascript">
+function calcularIMC(pesoLibras, alturaMetros) {
+    const pesoKg = pesoLibras * 0.453592;
+    const imc = pesoKg / (alturaMetros * alturaMetros);
+    let categoria = '';
+    if (imc < 18.5) categoria = 'Bajo peso';
+    else if (imc < 25) categoria = 'Normal';
+    else if (imc < 30) categoria = 'Sobrepeso';
+    else categoria = 'Obesidad';
+    return `Tu IMC es ${imc.toFixed(2)} (${categoria})`;
+}
+                    </code></pre>
+                    <div class="mb-3">
+                        <label for="imcPeso" class="form-label">Peso (libras):</label>
+                        <input type="number" id="imcPeso" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="imcAltura" class="form-label">Altura (metros):</label>
+                        <input type="number" step="0.01" id="imcAltura" class="form-control">
+                    </div>
+                    <button id="ejecutarIMC" class="btn btn-success">Ejecutar</button>
+                    <div id="resultadoIMC" class="mt-3 p-3 bg-light rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Palíndromo -->
+    <div class="modal fade" id="palindromoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Palabra Palíndroma</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Explicación Lógica</h6>
+                    <p>Para verificar si una palabra es palíndroma, primero la normalizamos: la convertimos a minúsculas y eliminamos espacios. Luego, comparamos la cadena original con su versión invertida.</p>
+                     <pre><code class="language-javascript">
+function esPalindromo(palabra) {
+    const textoNormalizado = palabra.toLowerCase().replace(/\s/g, '');
+    const textoInvertido = textoNormalizado.split('').reverse().join('');
+    return textoNormalizado === textoInvertido;
+}
+                    </code></pre>
+                    <div class="mb-3">
+                        <label for="palindromoPalabra" class="form-label">Ingresa una palabra:</label>
+                        <input type="text" id="palindromoPalabra" class="form-control">
+                    </div>
+                    <button id="ejecutarPalindromo" class="btn btn-danger">Ejecutar</button>
+                    <div id="resultadoPalindromo" class="mt-3 p-3 bg-light rounded"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
